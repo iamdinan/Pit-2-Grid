@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { readChallenge } from './sim/challenge.js'
 
 // Small global store. Things that change every frame (speed, positions) live in sim/simulation.js
 // instead, so moving the car never re-renders React.
@@ -21,6 +22,7 @@ const defaults = {
   // race
   race: null, // { phase: grid | lights | green | finished, lights: 0..5, results }
   lapNotice: null, // { id, text, tone }
+  challenge: null, // a lap time to beat, in thousandths of a second
 
   // view
   camera: 'orbit',
@@ -62,7 +64,8 @@ function load() {
 /** The system setting that asks for less movement: no idle spin, camera shake or speed blur. */
 export const calm = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 
-let state = { ...defaults, autoOrbit: !calm, ...load() }
+const challenge = readChallenge(globalThis.location?.search)
+let state = { ...defaults, autoOrbit: !calm, ...load(), ...(challenge && { challenge, plan: 'drive' }) }
 const listeners = new Set()
 
 export const getState = () => state

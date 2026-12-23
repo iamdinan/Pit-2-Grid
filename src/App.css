@@ -360,6 +360,26 @@
   margin-top: 10px;
   font-size: 15px;
 }
+.intro__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+.intro__actions button, .intro__actions input {
+  pointer-events: auto;
+}
+.share input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  background: #0b0d10;
+  color: inherit;
+  font: inherit;
+  user-select: text;
+  -webkit-user-select: text;
+}
 .spot {
   padding: 16px 18px 8px;
   background: var(--panel);
@@ -792,6 +812,17 @@
 }
 .timer dd {
   font: 600 15px/1.5 var(--display);
+}
+
+.timer .dock-button {
+  justify-content: center;
+  width: 100%;
+  min-height: 36px;
+  margin-top: 10px;
+  background: var(--raised);
+}
+.timer .dock-button:hover {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .tower header {
@@ -1443,6 +1474,9 @@
     top: calc(var(--top) + 50px);
     width: 176px;
   }
+  .timer .share, .timer dl:has(.timer__target) .timer__last {
+    display: none;
+  }
   .app .tower__far {
     display: none;
   }
@@ -1596,7 +1630,7 @@
     top: calc(var(--top) + 46px);
     width: 180px;
   }
-  .timer dl, .app .tower__far {
+  .timer dl > :not(.timer__target), .timer .share, .app .tower__far {
     display: none;
   }
   .gauge {

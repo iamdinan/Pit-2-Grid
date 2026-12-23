@@ -12,6 +12,7 @@ A 1989 McLaren MP4/5 in your browser. Look it over in the garage, then ride alon
 - **Ride along:** sit back while the autopilot drives at up to 320 km/h.
 - **Drive:** set a lap time, then chase your own ghost.
 - **Race:** start sixth on the grid against seven rivals.
+- **Challenge:** send your best lap to a friend as a link, and see if they can beat it.
 
 Day, sunset or night. Dry or rain. Six cameras and a photo mode.
 

@@ -1,8 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { setState, useStore } from '../store.js'
+import { beats } from '../sim/challenge.js'
 import { primaryAction } from '../sim/input.js'
+import { sim } from '../sim/simulation.js'
+import { formatTime } from '../sim/timing.js'
 import { HOTSPOTS, markers } from '../scene/hotspots.js'
+import { ShareLap } from './Challenge.jsx'
 import { Choice, IconButton } from './controls.jsx'
+import { useSnapshot } from './live.js'
 import { Conditions, Liveries } from './Look.jsx'
 import { gearboxOptions, helpOptions, lapOptions, paceOptions, rivalOptions } from './options.js'
 
@@ -79,11 +84,36 @@ function Markers() {
   )
 }
 
+function dropChallenge() {
+  history.replaceState(null, '', location.pathname)
+  setState({ challenge: null })
+}
+
 function Intro() {
+  const challenge = useStore((s) => s.challenge)
+  const best = useSnapshot(() => sim.timer.best?.time ?? null, 2)
+  if (challenge !== null) {
+    const beaten = beats(best, challenge)
+    return (
+      <div className="intro">
+        <h1>{beaten ? 'You beat' : 'Beat'} {formatTime(challenge / 1000)}</h1>
+        <p>
+          {beaten
+            ? `Your best lap is ${formatTime(best)}. Send it back and see if they can answer.`
+            : 'Someone sent you their best lap. Choose Drive and go faster.'}
+        </p>
+        <div className="intro__actions">
+          {beaten && <ShareLap time={best} />}
+          <button type="button" className="text-button" onClick={dropChallenge}>{beaten ? 'Done' : 'Skip the challenge'}</button>
+        </div>
+      </div>
+    )
+  }
   return (
     <div className="intro">
       <h1>McLaren MP4/5</h1>
       <p>Champion of 1989. A 685 PS Honda V10, 500 kilograms, and ten wins from sixteen races.</p>
+      {best !== null && <div className="intro__actions"><ShareLap time={best} showTime /></div>}
     </div>
   )
 }

@@ -2,6 +2,7 @@ import { getState, setState } from '../store.js'
 import { Vehicle, collideCars } from './vehicle.js'
 import { Driver } from './driver.js'
 import { LapTimer, formatTime, formatGap } from './timing.js'
+import { beats } from './challenge.js'
 import { CAR_START, circuitLength, gapS, inPitArea, locate, pointAt, racingLine, wrapS } from './track.js'
 import { PLAYER, RIVALS } from './skins.js'
 
@@ -106,7 +107,8 @@ export function startTrack(driver) {
     session: 'track', driver, running: true, focus: null, panel: null,
     camera: driver === 'you' ? drivingCamera() : getState().camera,
   })
-  if (driver === 'you') notify('Rolling start. Your lap begins at the line')
+  const { challenge } = getState()
+  if (driver === 'you') notify(challenge === null ? 'Rolling start. Your lap begins at the line' : `Rolling start. The lap to beat is ${formatTime(challenge / 1000)}`)
 }
 
 export function startRace() {
@@ -341,7 +343,7 @@ function reportLap(lap) {
   const time = formatTime(lap.time)
   if (!lap.own) notify(`${time} · autopilot lap`)
   else if (!lap.valid) notify(`${time} · deleted for track limits`, 'bad')
-  else if (lap.best) notify(`${time} · best lap`, 'best')
+  else if (lap.best) notify(`${time} · ${beats(lap.time, getState().challenge) ? 'challenge beaten' : 'best lap'}`, 'best')
   else notify(`${time} · ${formatGap(lap.time - sim.timer.best.time)}`)
   emit('lap', lap)
 }

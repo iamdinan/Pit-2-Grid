@@ -1,10 +1,12 @@
 import { useMemo, useRef } from 'react'
 import { setState, useStore } from '../store.js'
+import { beats } from '../sim/challenge.js'
 import { CAMERAS, nextCamera, primaryAction, toGarageWithFade } from '../sim/input.js'
 import { GRID_POSITION, recover, setDriver, sim, standings, timeGap } from '../sim/simulation.js'
 import { formatGap, formatTime } from '../sim/timing.js'
 import { lap, LAP_N } from '../sim/track.js'
 import { RPM } from '../sim/carSpec.js'
+import { ShareLap } from './Challenge.jsx'
 import { Choice, DockButton } from './controls.jsx'
 import { setText, useLive, useSnapshot } from './live.js'
 import { paceOptions } from './options.js'
@@ -99,6 +101,7 @@ const sectorTone = (time, best) => (best == null ? 'done' : time <= best ? 'fast
 
 export function LapTimer() {
   const clock = useRef(null)
+  const challenge = useStore((s) => s.challenge)
   useLive(() => setText(clock.current, sim.timer.timing ? formatTime(sim.timer.time) : 'Out lap'), 30)
   const info = useSnapshot(() => {
     const { timer } = sim
@@ -127,15 +130,22 @@ export function LapTimer() {
         ))}
       </ol>
       <dl>
+        {challenge !== null && (
+          <div className="timer__target">
+            <dt>{beats(info.best, challenge) ? 'Beaten' : 'To beat'}</dt>
+            <dd className={beats(info.best, challenge) ? 'good' : ''}>{formatTime(challenge / 1000)}</dd>
+          </div>
+        )}
         <div>
           <dt>Best</dt>
           <dd>{formatTime(info.best)}</dd>
         </div>
-        <div>
+        <div className="timer__last">
           <dt>Last</dt>
           <dd className={info.lastBad ? 'timer__deleted' : ''}>{formatTime(info.last)}</dd>
         </div>
       </dl>
+      {info.best !== null && <ShareLap time={info.best} />}
     </section>
   )
 }

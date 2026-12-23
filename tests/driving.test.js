@@ -5,6 +5,7 @@ import { getState, setState } from '../src/store.js'
 import { onSimEvent, sim, startRace, startTrack, setDriver, stepSim, toGarage } from '../src/sim/simulation.js'
 import { pollInput, touch } from '../src/sim/input.js'
 import { circuitLength, pointAt, racingLine } from '../src/sim/track.js'
+import { formatTime } from '../src/sim/timing.js'
 
 const FRAME = 1 / 60
 
@@ -50,7 +51,7 @@ function clumsyPlayer(delay = 0.2) {
   }
 }
 
-const settings = { weather: 'dry', pace: 2, help: 'full', gearbox: 'auto', laps: 3, difficulty: 'medium', photo: false, panel: null }
+const settings = { weather: 'dry', pace: 2, help: 'full', gearbox: 'auto', laps: 3, difficulty: 'medium', photo: false, panel: null, challenge: null }
 
 for (const [name, change, slowest] of [
   ['in the dry', {}, 46],
@@ -70,14 +71,21 @@ for (const [name, change, slowest] of [
     }
   })
 
-test('a clumsy keyboard player can set clean laps with full driving help', () => {
-  setState(settings)
+test('a clumsy keyboard player can set clean laps with full driving help, and beat a challenge', () => {
+  setState({ ...settings, challenge: 60_000 })
   toGarage()
   startTrack('you')
-  const seen = drive(({ laps }) => laps.length === 3, clumsyPlayer())
+  const play = clumsyPlayer()
+  const notices = new Set()
+  const seen = drive(({ laps }) => laps.length === 3, (time) => {
+    play(time)
+    notices.add(getState().lapNotice?.text)
+  })
   assert.equal(seen.wallHits, 0)
   assert.ok(seen.laps.every((lap) => lap.valid && lap.time < 52))
   assert.equal(sim.timer.best.time, Math.min(...seen.laps.map((lap) => lap.time)))
+  assert.ok(notices.has('Rolling start. The lap to beat is 1:00.000'))
+  assert.ok(notices.has(`${formatTime(seen.laps[0].time)} · challenge beaten`))
 })
 
 for (const weather of ['dry', 'rain'])
