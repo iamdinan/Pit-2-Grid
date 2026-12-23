@@ -591,10 +591,11 @@
   z-index: 1;
   top: calc(var(--top) + 46px);
   right: var(--edge);
-  color: #d5d8dd;
+  padding: 2px 8px;
+  background: rgba(13, 15, 19, 0.6);
+  color: #e4e6ea;
   font-size: 12px;
   white-space: nowrap;
-  text-shadow: 0 1px 6px #000;
 }
 .watermark a {
   font-weight: 600;
@@ -1288,7 +1289,7 @@
     bottom: auto;
   }
   .app > .credit {
-    top: calc(var(--top) + 66px);
+    top: calc(var(--top) + 72px);
     right: var(--edge);
     bottom: auto;
     left: auto;
@@ -1538,6 +1539,10 @@
   }
 }
 @media (max-width: 350px) {
+  .watermark {
+    padding-inline: 4px;
+    font-size: 11px;
+  }
   .timer, .tower {
     width: 150px;
   }
