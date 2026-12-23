@@ -33,6 +33,7 @@ const defaults = {
   touch: false, // show on-screen driving controls
   photo: false,
   fade: false,
+  installer: null, // the browser's offer to install the game, while there is one
 
   // settings
   skin: 'classic',

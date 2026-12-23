@@ -1,6 +1,7 @@
 import { setState, useStore } from '../store.js'
 import { cycleTime, toggleFullscreen, togglePhoto } from '../sim/input.js'
 import { IconButton } from './controls.jsx'
+import { install } from './install.js'
 
 const togglePanel = (panel) => setState((s) => ({ panel: s.panel === panel ? null : panel }))
 
@@ -28,6 +29,7 @@ export default function TopBar() {
   }
   const orbiting = useStore((s) => s.camera === 'orbit')
   const panel = useStore((s) => s.panel)
+  const canInstall = useStore((s) => s.installer !== null && s.session === 'garage')
   return (
     <header className="topbar">
       <Brand />
@@ -42,6 +44,7 @@ export default function TopBar() {
         <IconButton icon={sound ? 'sound' : 'muted'} label={sound ? 'Sound on' : 'Sound off'} shortcut="M" onClick={() => setState({ sound: !sound })} />
         <IconButton icon="photo" label="Photo mode" shortcut="P" onClick={togglePhoto} />
         {document.fullscreenEnabled && <IconButton icon="full" label="Full screen" shortcut="F" onClick={toggleFullscreen} className="only-wide" />}
+        {canInstall && <IconButton icon="install" label="Install the game" onClick={install} />}
         <IconButton icon="settings" label="Settings" pressed={panel === 'settings'} onClick={() => togglePanel('settings')} />
         <IconButton icon="help" label="Controls and credits" shortcut="?" pressed={panel === 'help'} onClick={() => togglePanel('help')} />
       </nav>

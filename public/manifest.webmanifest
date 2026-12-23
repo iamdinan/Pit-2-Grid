@@ -1,0 +1,17 @@
+{
+  "name": "Pit to Grid: 3D F1 Racing",
+  "short_name": "Pit to Grid",
+  "description": "Explore, drive and race a 1989 McLaren MP4/5.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#14171c",
+  "theme_color": "#14171c",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

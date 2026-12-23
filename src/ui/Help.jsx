@@ -1,4 +1,6 @@
+import { useStore } from '../store.js'
 import { Panel } from './controls.jsx'
+import { install } from './install.js'
 
 const KEYS = [
   ['Throttle and brake', ['W', 'S'], 'or ↑ ↓'],
@@ -22,6 +24,7 @@ const PAD = [
 ]
 
 export default function Help() {
+  const canInstall = useStore((s) => s.installer !== null)
   return (
     <Panel title="Controls and credits" className="panel--help">
       <h3>Keyboard</h3>
@@ -47,6 +50,15 @@ export default function Help() {
       </dl>
       <h3>Touch</h3>
       <p>Slide your left thumb sideways to steer. The pedals are under your right.</p>
+      <h3>Install</h3>
+      {canInstall ? (
+        <p>
+          Get an icon for the game and play it full screen.{' '}
+          <button type="button" className="text-button" onClick={install}>Install the game</button>
+        </p>
+      ) : (
+        <p>On an iPhone or iPad, tap Share, then Add to Home Screen. In other browsers, look for Install in the menu.</p>
+      )}
       <h3>Credits</h3>
       <Credit />
       <p>Car figures are from Honda’s published specification of the 1989 MP4/5. The rival drivers and every trackside sponsor are made up.</p>
