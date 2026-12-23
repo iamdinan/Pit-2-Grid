@@ -11,6 +11,7 @@ import PhotoMode from './ui/PhotoMode.jsx'
 import Settings from './ui/Settings.jsx'
 import TopBar from './ui/TopBar.jsx'
 import TouchControls from './ui/Touch.jsx'
+import Watermark from './ui/Watermark.jsx'
 import './App.css'
 
 const PANELS = { look: LookPanel, settings: Settings, help: Help }
@@ -94,6 +95,7 @@ export default function App() {
         <Experience />
       </SceneBoundary>
       {photo ? <PhotoMode /> : hud ? <Hud /> : <p className="hud-hint">Press H to bring the controls back</p>}
+      {hud && !photo && <Watermark />}
       {OpenPanel && !photo && <OpenPanel />}
       <div className={`fade ${fade ? 'fade--on' : ''}`} />
       <Loader />

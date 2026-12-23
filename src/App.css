@@ -585,6 +585,28 @@
   text-shadow: 0 1px 6px #000;
 }
 
+/* under the toolbar on track, where nothing else sits; in the bottom corner of the garage */
+.watermark {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--top) + 46px);
+  right: var(--edge);
+  color: #d5d8dd;
+  font-size: 12px;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px #000;
+}
+.watermark a {
+  font-weight: 600;
+}
+.watermark a:hover {
+  color: #fff;
+}
+[data-session='garage'] .watermark {
+  top: auto;
+  bottom: var(--bottom);
+}
+
 /* ---------- on track */
 
 .gauge {
@@ -1261,8 +1283,12 @@
   .liveries--row .livery__name {
     display: none;
   }
-  .app > .credit {
+  [data-session='garage'] .watermark {
     top: calc(var(--top) + 46px);
+    bottom: auto;
+  }
+  .app > .credit {
+    top: calc(var(--top) + 66px);
     right: var(--edge);
     bottom: auto;
     left: auto;
@@ -1395,7 +1421,7 @@
     display: none;
   }
   .intro {
-    top: calc(var(--top) + 54px);
+    top: calc(var(--top) + 68px);
   }
   .intro p {
     font-size: 14px;
@@ -1408,6 +1434,9 @@
     left: auto;
     width: 128px;
     height: 92px;
+  }
+  .app:not([data-session='garage']) .watermark {
+    top: calc(var(--top) + 146px);
   }
   .timer, .tower {
     top: calc(var(--top) + 50px);
@@ -1484,6 +1513,13 @@
   from { transform: translateY(40px); opacity: 0; }
 }
 
+/* no link near the thumbs of someone driving on a phone */
+@media (max-width: 720px), (max-height: 560px) {
+  [data-pedals] .watermark {
+    display: none;
+  }
+}
+
 /* phones held sideways, and other very short windows */
 /* the speed choice gets a row of its own above the other buttons */
 @media (max-width: 480px) and (min-height: 561px) {
@@ -1547,6 +1583,9 @@
     left: auto;
     width: 130px;
     height: 88px;
+  }
+  .app:not([data-session='garage']) .watermark {
+    top: calc(var(--top) + 140px);
   }
   .timer, .tower {
     top: calc(var(--top) + 46px);
