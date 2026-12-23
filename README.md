@@ -14,7 +14,7 @@ A 1989 McLaren MP4/5 in your browser. Look it over in the garage, then ride alon
 - **Race:** start sixth on the grid against seven rivals.
 - **Challenge:** send your best lap to a friend as a link, and see if they can beat it.
 
-Day, sunset or night. Dry or rain. Six cameras and a photo mode.
+Day, sunset or night. Dry or rain. Six cameras and a photo mode. See [everything it can do](FEATURES.md).
 
 ## Controls
 
