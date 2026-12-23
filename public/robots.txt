@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pit-2-grid.vercel.app/sitemap.xml

@@ -2,14 +2,93 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Look around a 1989 McLaren MP4/5 in its garage, then ride along, drive it or race it on a full circuit." />
+    <title>Pit to Grid: Free 3D F1 Racing Game in Your Browser</title>
+    <meta name="description" content="Drive a 1989 McLaren MP4/5 in your browser. Explore the car in 3D, ride along, set lap times or race seven rivals. Free, with nothing to install." />
+    <link rel="canonical" href="https://pit-2-grid.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#14171c" />
-    <title>Pit to Grid · F1 3D</title>
+
+    <!-- link previews; these need full addresses -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pit to Grid" />
+    <meta property="og:url" content="https://pit-2-grid.vercel.app/" />
+    <meta property="og:title" content="Pit to Grid: Free 3D F1 Racing Game" />
+    <meta property="og:description" content="Explore, drive and race a 1989 McLaren MP4/5 in your browser. Nothing to install." />
+    <meta property="og:image" content="https://pit-2-grid.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A red and white 1989 F1 car behind its rivals at the start line, under a gantry that reads Pit to Grid" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["VideoGame", "WebApplication"],
+        "name": "Pit to Grid",
+        "url": "https://pit-2-grid.vercel.app/",
+        "image": "https://pit-2-grid.vercel.app/og.jpg",
+        "description": "A 3D racing game in the browser. Explore a 1989 McLaren MP4/5 in the garage, ride along, set lap times or race seven rivals.",
+        "genre": "Racing",
+        "playMode": "SinglePlayer",
+        "gamePlatform": "Web browser",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Dinan", "url": "https://github.com/iamdinan" }
+      }
+    </script>
+
+    <style>
+      /* the first screen, until the game's own code takes over; fades in only if that takes a while */
+      .boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 14px;
+        padding: 24px;
+        background: #14171c;
+        color: #f5f4f1;
+        font: 15px/1.5 'Segoe UI', system-ui, sans-serif;
+        text-align: center;
+      }
+      .boot > * {
+        max-width: 440px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        animation: boot 0.3s 0.5s both;
+      }
+      .boot h1 {
+        font: italic 700 32px/1.1 Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+        text-transform: uppercase;
+      }
+      .boot ul {
+        color: #b4b8c0;
+      }
+      @keyframes boot {
+        from { opacity: 0; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="boot">
+        <h1>Pit to Grid</h1>
+        <p>A free 3D F1 racing game in your browser, starring the 1989 McLaren MP4/5.</p>
+        <ul>
+          <li>Explore the car in its garage and change its livery</li>
+          <li>Ride along while the autopilot drives</li>
+          <li>Drive, set a lap time and chase your own ghost</li>
+          <li>Race seven rivals, by day or night, dry or rain</li>
+        </ul>
+        <noscript><p>Turn on JavaScript to play.</p></noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
